@@ -1,0 +1,37 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --saffron: #E8741A;
+  --saffron-light: #F5A623;
+  --teal: #0D6E6E;
+  --teal-light: #1A9999;
+  --cream: #FDF8F0;
+  --warm-white: #FFFEF9;
+  --text-dark: #1A1208;
+  --text-mid: #4A3728;
+  --text-light: #8A7060;
+  --border: #E8DDD0;
+  --shadow: 0 4px 24px rgba(26,18,8,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+button, textarea, input, select { font-family: 'DM Sans', sans-serif; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.fade-up { animation: fadeUp 0.45s ease forwards; }
