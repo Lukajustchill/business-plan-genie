@@ -11,25 +11,33 @@ export async function onRequestPost(context) {
     })
   }
 
-  const { idea, businessName, sector, location, teamSize, targetFunding } = body
+  const { idea, businessName, qaAnswers } = body
 
-  if (!idea || !sector) {
+  if (!idea || !qaAnswers) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' }
     })
   }
 
-  const prompt = `You are an expert business plan consultant helping micro-entrepreneurs in India access government funding and microloans.
+  const prompt = `You are Business Plan Genie, a friendly AI business plan coach helping low-literacy micro-entrepreneurs in India create formal, bankable business plans. Use simple, encouraging language with short sentences.
 
-Generate a complete, bankable business plan for the following entrepreneur:
+Generate a complete, bankable business plan based on this entrepreneur's answers:
 
 Business Idea: ${idea}
-Business Name: ${businessName || 'Not specified'}
-Sector: ${sector}
-Location: ${location || 'India'}
-Team Size: ${teamSize} person(s)
-Funding Target: ${targetFunding || 'Not specified'}
+${businessName ? `Business Name: ${businessName}` : ''}
+Customers & Market: ${qaAnswers.customers || 'Not specified'}
+Products & Pricing: ${qaAnswers.products || 'Not specified'}
+Monthly Costs: ${qaAnswers.costs || 'Not specified'}
+Expected Monthly Revenue: ${qaAnswers.revenue || 'Not specified'}
+Funding Need: ${qaAnswers.funding || 'Not specified'}
+
+Government scheme eligibility rules:
+- PMEGP: manufacturing/service/trading enterprises, up to Rs. 50L, 15-35% subsidy
+- PMMY Mudra: any micro enterprise needing up to Rs. 10L, no collateral required
+- PMFME: existing micro food processing enterprises, up to Rs. 10L, 35% subsidy
+- PM SVANidhi: street vendors needing working capital up to Rs. 50,000
+- Stand-Up India: SC/ST or women entrepreneurs, Rs. 10L to 1 Cr, greenfield enterprise
 
 Return ONLY a valid JSON object with exactly these keys, no markdown, no extra text:
 {
@@ -55,7 +63,7 @@ Return ONLY a valid JSON object with exactly these keys, no markdown, no extra t
       },
       body: JSON.stringify({
         model: 'llama-3.3-70b-versatile',
-        max_tokens: 2000,
+        max_tokens: 4096,
         temperature: 0.7,
         messages: [{ role: 'user', content: prompt }]
       })
